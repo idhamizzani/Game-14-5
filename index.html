@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Game Belon Adik</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #e0f7fa;
+            font-family: 'Arial', sans-serif;
+            touch-action: manipulation;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 100px;
+            height: 125px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Tali Belon */
+        .balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -50px;
+            left: 50px;
+            height: 50px;
+            width: 2px;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .pop {
+            transform: scale(1.5);
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+
+<script>
+    const colors = ['#FF5252', '#FF4081', '#E040FB', '#7C4DFF', '#536DFE', '#448AFF', '#40C4FF', '#18FFFF', '#64FFDA', '#B2FF59', '#EEFF41', '#FFFF00', '#FFD740', '#FFAB40', '#FF6E40'];
+
+    function createBalloon() {
+        const balloon = document.createElement('div');
+        balloon.className = 'balloon';
+        
+        // Warna dan kedudukan rawak
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        balloon.style.backgroundColor = color;
+        balloon.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+        
+        // Kelajuan rawak (sesuai untuk budak 2 tahun, jangan terlalu laju)
+        const duration = Math.random() * 4 + 6; 
+        balloon.style.transition = `bottom ${duration}s linear, opacity 0.3s`;
+
+        document.body.appendChild(balloon);
+
+        // Gerakkan ke atas
+        setTimeout(() => {
+            balloon.style.bottom = '110vh';
+        }, 100);
+
+        // Fungsi Pecah
+        const popAction = () => {
+            balloon.classList.add('pop');
+            setTimeout(() => balloon.remove(), 200);
+        };
+
+        balloon.addEventListener('mousedown', popAction);
+        balloon.addEventListener('touchstart', popAction);
+
+        // Buang belon jika terlepas ke atas
+        setTimeout(() => {
+            if(balloon.parentNode) balloon.remove();
+        }, duration * 1000);
+    }
+
+    // Buat belon setiap 1.5 saat
+    setInterval(createBalloon, 1500);
+</script>
+</body>
+</html>
